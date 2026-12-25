@@ -1,0 +1,10 @@
+
+fastapi
+uvicorn[standard]
+ddgs
+trafilatura
+requests
+PyMuPDF
+pymongo[srv]
+python-dotenv
+reportlab
