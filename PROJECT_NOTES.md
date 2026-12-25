@@ -136,11 +136,167 @@ Note: The .git folder is hidden by default in Windows. Use
 -->Get-ChildItem -Force 5️⃣
 in the VS Code terminal to view it. shows output ./git
 
+**Step 6: Adding Files to Git**
 
+**Command:** `git add .gitignore PROJECT_NOTES.md main.py` 6️⃣
+**Purpose:** Adds the selected project files to Git's staging area so they can be saved in a commit.
+**Verification:** Used `git status` to confirm the files are staged. 6️⃣
 
+**Step 7: Creating the First Git Commit**7️⃣
 
+**Command:** `git commit -m "Initial project setup"` 7️⃣
 
+**Purpose:** Saves the staged project files as the first checkpoint in Git history.
 
+**Verification:** Used `git log -1 --oneline` to check the commit.7️⃣
+Verification: Ran ' git show --stat 12e6d68 '7️⃣
+to view the first commit and its files.
 
+Result: Successfully viewed the saved checkpoint, including .gitignore, PROJECT_NOTES.md, and main.py.
 
+**Step 8: Creating the Backend Folder Structure**8️⃣
 
+**Purpose:** Organizes the backend code into separate folders for API endpoints and research services.
+
+**Folders created:** `backend/app/api/` and `backend/app/services/`
+this means in backend create new folder app.in app only create 2 folders api,services.
+********
+API Full Form: Application Programming Interface
+Why do we need these folders?
+- backend/ — Holds the server-side Python code.
+- app/ — Organizes the backend application.
+- api/ — Holds the endpoints that the frontend will communicate with.
+- services/ — Holds the logic for searching, analysing, and processing research sources.
+- frontend/ — Will contain our React interface, using JavaScript and ordinary CSS.
+
+**Step 9: Installing FastAPI and Uvicorn** 9️⃣
+
+**Command:** `python -m pip install fastapi "uvicorn[standard]"`9️⃣
+
+**Purpose:** Installs FastAPI to build the DeepTrace backend API and Uvicorn to run the application locally.
+FastAPI — Creates API endpoints that allow other parts of DeepTrace to communicate with the backend.
+
+Uvicorn — Runs our FastAPI application as a local web server.
+
+python -m pip install — Installs these packages into the active Python environment
+
+**Step 8: Installing FastAPI and Uvicorn**
+
+**Command:** `python -m pip install fastapi "uvicorn[standard]"`
+
+**Purpose:** Installs FastAPI to develop the backend API and Uvicorn to run the application.
+
+**Verification:** `python -m pip show fastapi uvicorn`
+
+**Step 9: Creating the First FastAPI Application**
+
+**File:** `main.py`
+
+**Purpose:** Creates the initial DeepTrace backend application using FastAPI.
+
+**Function:** Returns a welcome message when someone visits the home endpoint.
+
+**Status:** Pending testing.
+**Step 10: Running the FastAPI Backend**
+
+**Command:** `python -m uvicorn main:app --reload`
+
+**Purpose:** Starts the DeepTrace backend server locally.
+
+**Result:** Uvicorn started successfully on `http://127.0.0.1:8000`.
+
+**Verification:** Application startup completed successfully.
+
+**Status:** Server started successfully; browser testing pending.
+**Step 11: Testing the DeepTrace API**
+
+**Purpose:** Checks whether the backend responds correctly to browser requests.
+
+**Tests:**
+- Home endpoint (`/`)
+- API documentation (`/docs`)
+- GET request execution
+
+**Expected result:** Successful response with the DeepTrace welcome message.
+
+**Status:** Pending verification.
+
+**Step 12: Creating a Health Check API**
+
+**File:** `main.py`
+
+**Endpoint:** `/health`
+
+**Purpose:** Checks whether the DeepTrace backend is running properly.
+
+**Expected result:** Returns a healthy status message.
+
+**Status:** Pending verification.**Step 12: Creating a Health Check API**
+
+**File:** `main.py`
+
+**Endpoint:** `/health`
+
+**Purpose:** Checks whether the DeepTrace backend is running properly.
+
+**Result:** Successfully returned the healthy status message.
+
+**Status:** Completed successfully.
+**Step 13: Creating a Project Information API**
+
+**File:** `main.py`
+
+**Endpoint:** `/info`
+
+**Purpose:** Displays basic information about the DeepTrace project.
+
+**Verification:** Opened `/info` in the browser and checked the returned project information.
+
+**Status:** Pending verification.
+
+//// some changes 
+**Step 14: Organizing the FastAPI Backend**
+
+**Purpose:** Separates API routes from the main application file.
+
+**Files created:** `routes.py` and `__init__.py` files.
+
+**Technologies:** Python and FastAPI.
+
+**Result:** Organized backend with home, health and information endpoints.
+
+**Status:** Pending verification.
+next python -m pip install ddgs
+
+Step 17: Installed ddgs 9.16.1.
+Step 18: Created web search service and GET /search API.
+Status: Testing web search.
+
+Step 19: Created research_service.py.
+Connected POST /research to web search.
+Status: Testing research workflow.
+
+Step 20: Started webpage extraction module.
+Installed trafilatura.
+Created extraction_service.py.
+Purpose: Extract readable text from research URLs.
+
+Step 21: Connected webpage extraction to research service.
+Search results are now passed to Trafilatura.
+Extracted webpage content is limited to 10,000 characters per source.
+Status: Testing webpage extraction.
+
+Step 21: Webpage extraction tested successfully.
+Wikipedia: Success.
+GeeksforGeeks: Success.
+Simplilearn: Extraction failed.
+Step 22: Added extraction statistics and content length.
+
+Step 27: Created analysis_service.py.
+Step 28: Prepared source-based LLM analysis.
+Step 29: Connected research workflow.
+Gemini calls are disabled during development.
+Status: Ready for later AI integration.
+Step 30: Created deduplication_service.py.
+Step 31: Integrated duplicate URL removal into research workflow.
+Gemini API calls remain disabled.
